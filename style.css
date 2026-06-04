@@ -1,0 +1,140 @@
+/* ===== Light look & feel — "Generative AI and Code Development" =====
+   Clean white style inspired by the Bologna Typst decks:
+   blue bold, cyan emphasis, blue underline, yellow highlighter marker. */
+
+:root {
+  --ink: #1f3346;
+  --ink-soft: #51657a;
+  --primary: #005587;
+  --sky: #0a91c7;
+  --cyan: #0e9bb8;
+  --violet: #7c3aed;
+  --emerald: #0f9d6b;
+  --amber: #d97a0a;
+  --marker: #ffe27a;
+  --line: rgba(6, 44, 78, 0.12);
+  --card-shadow: 0 10px 28px rgba(11, 37, 64, 0.08);
+}
+
+/* Soft white backdrop with the faintest brand tint */
+.slidev-layout {
+  background:
+    radial-gradient(900px 480px at 8% -8%, rgba(10, 145, 199, 0.06), transparent 60%),
+    radial-gradient(800px 460px at 100% 0%, rgba(124, 58, 237, 0.05), transparent 55%),
+    linear-gradient(170deg, #ffffff 0%, #f6fafe 60%, #eef5fb 100%) !important;
+  color: var(--ink);
+  font-feature-settings: 'ss01', 'cv01';
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  color: #10243a;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.slidev-layout a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 85, 135, 0.4);
+}
+
+/* Typst-style inline emphasis */
+.slidev-layout strong { color: var(--primary); font-weight: 800; }
+.slidev-layout em { color: var(--sky); font-style: italic; font-weight: 600; }
+
+/* Blue underline (use <u>…</u>) */
+.slidev-layout u {
+  text-decoration: none;
+  border-bottom: 2.5px solid var(--sky);
+  padding-bottom: 1px;
+}
+
+/* Yellow highlighter marker (use <mark>…</mark> or class .mark) */
+.slidev-layout mark,
+.slidev-layout .mark {
+  background: linear-gradient(120deg, rgba(255, 226, 122, 0.9) 0%, rgba(255, 213, 79, 0.92) 100%);
+  color: #2a2208;
+  padding: 0.02em 0.22em;
+  border-radius: 0.18em;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Gradient heading accent bar */
+h2.accent::before {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.92em;
+  margin-right: 0.5rem;
+  vertical-align: -0.08em;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--sky), var(--violet));
+}
+
+/* Light code blocks */
+.slidev-layout pre {
+  border-radius: 14px !important;
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.slidev-layout ul > li::marker { color: var(--sky); }
+.slidev-layout li { color: var(--ink); }
+
+.slidev-page footer { opacity: 0.55; }
+
+/* Gradient text utility (deeper colors so it reads on white) */
+.gradient-text {
+  background: linear-gradient(120deg, var(--primary) 0%, var(--sky) 40%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Light glass card */
+.glass,
+.card {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Blockquote — light, blue accent */
+.slidev-layout blockquote {
+  background: #f3f9fd !important;
+  border-left: 4px solid var(--sky) !important;
+  border-radius: 12px;
+  color: #243a4f !important;
+  padding: 0.9rem 1.2rem;
+  font-style: italic;
+}
+.slidev-layout blockquote p { color: #243a4f !important; }
+
+/* kicker / chip helpers */
+.kicker { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem; font-weight: 700; color: var(--sky); }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 600; background: #fff; }
+
+/* Framed figure */
+.figure {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  padding: 0.5rem;
+}
+.figure img { display: block; width: 100%; border-radius: 9px; }
+.figure p { margin: 0; }
+
+/* Book cover thumbnail */
+.bookcover { width: 116px; flex: none; }
+.bookcover img { display: block; width: 100%; border-radius: 6px; box-shadow: 0 8px 20px rgba(11, 37, 64, 0.18); }
+.bookcover p { margin: 0; }
+
+.cap { font-size: 0.72rem; color: var(--ink-soft); text-align: center; margin-top: 0.3rem; }
+
+.col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
