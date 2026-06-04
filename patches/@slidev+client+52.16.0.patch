@@ -1,0 +1,15 @@
+diff --git a/node_modules/@slidev/client/logic/slides.ts b/node_modules/@slidev/client/logic/slides.ts
+index cb156a1..4415929 100644
+--- a/node_modules/@slidev/client/logic/slides.ts
++++ b/node_modules/@slidev/client/logic/slides.ts
+@@ -21,7 +21,9 @@ export function getSlidePath(
+     route = getSlide(route)!
+   const no = route.meta.slide?.frontmatter.routeAlias ?? route.no
+   const path = exporting ? `export/${no}` : presenter ? `presenter/${no}` : `${no}`
+-  return `${import.meta.env.BASE_URL}${path}`
++  // Return a base-less route path; the router history already applies BASE_URL.
++  // Using BASE_URL here doubles a non-root base on subpath deploys (GitHub Pages).
++  return `/${path}`
+ }
+ 
+ export function useIsSlideActive() {

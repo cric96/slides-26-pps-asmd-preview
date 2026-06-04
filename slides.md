@@ -18,8 +18,6 @@ fonts:
   mono: Fira Code
 ---
 
-<div class="kicker mb-4">Generative AI · Software Engineering · 2026</div>
-
 # Generative AI <span class="gradient-text">and Code Development</span>
 
 <div class="mt-10 flex gap-3 flex-wrap">
